@@ -1,0 +1,51 @@
+name: QuranTabiat
+options:
+  bundleIdPrefix: tj.quran
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "5.3"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  QuranTabiat:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: ../www
+        name: www
+        type: folder
+        buildPhase: resources
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: "Қуръон"
+        CFBundleName: "Қуръон ва Табиат"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIViewControllerBasedStatusBarAppearance: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIBackgroundModes:
+          - audio
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        NSPhotoLibraryUsageDescription: "Барои интихоби сурати қорӣ ё фон аз галерея."
+        NSCameraUsageDescription: "Барои гирифтани сурат барои фон."
+        ITSAppUsesNonExemptEncryption: false
+    scheme: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tj.quran.tabiat
+        PRODUCT_NAME: QuranTabiat
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: false
+        CODE_SIGN_STYLE: Automatic

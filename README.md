@@ -1,2 +1,3 @@
-# iphone-sozi-builds
-iPhone apps built by iPhone Сози
+# Қуръон
+
+Made with **iPhone Сози**. Every push builds the iPhone app (.ipa) in GitHub Actions.

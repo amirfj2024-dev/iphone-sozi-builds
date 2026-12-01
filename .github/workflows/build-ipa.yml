@@ -1,0 +1,83 @@
+# Made by "iPhone Сози". It builds the iPhone app (.ipa) on a Mac in the cloud.
+name: Build iPhone app
+on:
+  push:
+  workflow_dispatch:
+concurrency:
+  group: build-ipa
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - name: Get files
+        uses: actions/checkout@v5
+
+      - name: Prepare tools
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then brew install xcodegen; fi
+          xcodebuild -version
+
+      - name: Make Xcode project
+        run: |
+          YML=$(find . -maxdepth 3 -name project.yml -not -path "./.git/*" | head -1)
+          if [ -n "$YML" ]; then
+            cd "$(dirname "$YML")"
+            xcodegen generate
+          else
+            echo "No project.yml, using the Xcode project as it is."
+          fi
+
+      - name: Build app
+        run: |
+          set -o pipefail
+          PROJ=$(find . -maxdepth 4 -name "*.xcodeproj" -not -path "*/Pods/*" -not -path "./.git/*" | head -1)
+          if [ -z "$PROJ" ]; then echo "::error::No Xcode project was found."; exit 1; fi
+          echo "Project: $PROJ"
+          cd "$(dirname "$PROJ")"
+          P=$(basename "$PROJ")
+          OUT="$GITHUB_WORKSPACE/out"
+          LIST=$(xcodebuild -list -json -project "$P")
+          SCHEME=$(echo "$LIST" | python3 -c 'import json,sys; d=json.load(sys.stdin)["project"]; s=d.get("schemes") or []; print(s[0] if s else "")')
+          TARGET=$(echo "$LIST" | python3 -c 'import json,sys; d=json.load(sys.stdin)["project"]; t=d.get("targets") or [""]; print(t[0])')
+          echo "Scheme: $SCHEME  Target: $TARGET"
+          build() {
+            if [ -n "$SCHEME" ]; then
+              xcodebuild -quiet -project "$P" -scheme "$SCHEME" -configuration Release -sdk iphoneos \
+                -destination 'generic/platform=iOS' -derivedDataPath "$OUT" \
+                CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+            else
+              xcodebuild -quiet -project "$P" -target "$TARGET" -configuration Release -sdk iphoneos \
+                SYMROOT="$OUT" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+            fi
+          }
+          if ! build 2>&1 | tee "$RUNNER_TEMP/build.log"; then
+            if grep -qiE "is not installed|download.*platform" "$RUNNER_TEMP/build.log"; then
+              echo "Installing the iOS platform and trying again..."
+              xcodebuild -downloadPlatform iOS
+              build
+            else
+              exit 1
+            fi
+          fi
+          APP=$(find "$OUT" -maxdepth 4 -type d -path "*Release-iphoneos/*.app" -print -prune | head -1)
+          if [ -z "$APP" ]; then echo "::error::The .app was not found after the build."; exit 1; fi
+          echo "App: $APP"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$APP" "$RUNNER_TEMP/ipa/Payload/"
+          cd "$RUNNER_TEMP/ipa"
+          zip -qry "$GITHUB_WORKSPACE/app.ipa" Payload
+          ls -la "$GITHUB_WORKSPACE/app.ipa"
+
+      - name: Save IPA
+        uses: actions/upload-artifact@v6
+        with:
+          name: ipa
+          path: app.ipa
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error

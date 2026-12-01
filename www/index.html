@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="tg" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#071114" />
+<title>Қуръон ва Табиат</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Қуръон" />
+<link rel="stylesheet" href="fonts.css" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== SVG ICONS ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbe9b7"/><stop offset="55%" stop-color="#d9b26a"/><stop offset="100%" stop-color="#a8772c"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8a1 1 0 0 0 0-1.8L9.6 4.3C8.9 3.9 8 4.4 8 5.2z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1.4" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18.5 5.6v12.8a.9.9 0 0 1-1.4.7L8.6 12.7a.9.9 0 0 1 0-1.4l8.5-6.4a.9.9 0 0 1 1.4.7z" fill="currentColor"/><rect x="5" y="5" width="2.4" height="14" rx="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5.5 5.6v12.8a.9.9 0 0 0 1.4.7l8.5-6.4a.9.9 0 0 0 0-1.4L6.9 4.9a.9.9 0 0 0-1.4.7z" fill="currentColor"/><rect x="16.6" y="5" width="2.4" height="14" rx="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.5l3 3-3 3"/><path d="M4 11.5V10a4.5 4.5 0 0 1 4.5-4.5H20"/><path d="M7 21.5l-3-3 3-3"/><path d="M20 12.5V14a4.5 4.5 0 0 1-4.5 4.5H4"/></g></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M2.5 12h2M19.5 12h2M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.8"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.8"/></g></symbol>
+  <symbol id="i-quran" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.4 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.4 14 5 12 6.5z"/><path d="M12 6.5v13"/></g></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17.3 8.6 3.3 3.3 0 0 1 17 15z"/><path d="M8.5 18l-1 2.5M12.5 18l-1 2.5M16.5 18l-1 2.5"/></g></symbol>
+  <symbol id="i-books" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4" width="4.5" height="16" rx="1"/><rect x="9.5" y="6" width="4.5" height="14" rx="1"/><path d="M15.6 6.4l3.6-.9 3 13.6-3.6.9z"/><path d="M3.5 8h4.5M9.5 10h4.5"/></g></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></g></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.3 2.3M9.5 2.5h5"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></g></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5.5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16.5" r="2.5"/></g></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 18.5l5-13 5 13M4.4 13.8h6.2"/><circle cx="17.4" cy="15.3" r="3"/><path d="M20.4 11.5v7"/></g></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.2 6.4a7.6 7.6 0 0 1 0 11.2"/></g></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.2" fill="currentColor"/></symbol>
+  <symbol id="i-toc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="17.5" r="1" fill="currentColor"/></g></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8.5h11a3 3 0 1 0-3-3M3 12.5h15.5a3 3 0 1 1-3 3M3 16.5h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-thunder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17.3 8.6 3.3 3.3 0 0 1 17 15h-1"/><path d="M12.5 11.5L10 16h3.5L11 20.5"/></g></symbol>
+  <symbol id="i-bird" viewBox="0 0 24 24"><path d="M2.5 10.5c2-2.2 4.2-2.2 5.8 0 1.6-2.2 3.8-2.2 5.8 0M10 16.5c1.6-1.7 3.3-1.7 4.6 0 1.3-1.7 3-1.7 4.6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></g></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8.5 9"/></g></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="12.5" height="12" rx="3"/><path d="M15.5 10.5l5-3v9l-5-3z"/></g></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5.5 5.5 5.5 10.2a5.5 5.5 0 0 1-11 0c0-2.7 1.5-4.3 2.6-5.3.3 1.7 1.1 2.7 2.1 3.1.3-3.1-.4-5.6.8-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star8" viewBox="0 0 24 24"><path d="M12 1.8l2.9 3.1 4.2-.1-.1 4.2 3.1 3-3.1 2.9.1 4.2-4.2-.1-2.9 3.2-3-3.2-4.2.1.1-4.2L1.8 12l3.1-3-.1-4.2 4.2.1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></g></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></g></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.4 2.6h3.5v3.5l2.6 2.4-2.6 2.4v3.5h-3.5L12 19.8l-2.4-2.6H6.1v-3.5L3.5 11.3l2.6-2.4V5.4h3.5z"/><path d="M9.3 11.3h5.4"/></g></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></g></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ===== BACKGROUND ===== -->
+<div id="bg-layer">
+  <video id="bg-video" loop muted playsinline preload="auto"></video>
+  <img id="bg-image" alt="" />
+  <div id="bg-moon"></div>
+  <canvas id="bg-canvas"></canvas>
+  <div id="bg-dimmer"></div>
+  <div id="bg-pattern"></div>
+  <div id="lightning-flash"></div>
+</div>
+
+<div id="tv-bg" class="tv-bg"><video id="tv-video" loop muted playsinline preload="auto"></video><img id="tv-img" alt="" /><div class="tv-dim"></div></div>
+
+<div id="toast" class="toast">Омода аст</div>
+
+<div class="app-shell">
+  <main class="main-scroll" id="main-scroll">
+
+    <!-- TAB 1: PLAYER -->
+    <section id="tab-player" class="tab-panel active">
+      <div class="player-card">
+        <canvas class="player-backdrop" id="player-backdrop" width="28" height="28"></canvas>
+        <div class="card-corner left">
+          <button class="icon-btn sm" id="theme-toggle" title="Торик / Равшан"><svg><use href="#i-moon"/></svg></button>
+        </div>
+        <div class="card-corner right">
+          <button class="icon-btn sm" id="open-add-modal" title="Иловаи Қорӣ / MP3"><svg><use href="#i-plus"/></svg></button>
+        </div>
+        <div class="hero-wrap">
+          <svg class="hero-ring" viewBox="0 0 220 220" aria-hidden="true">
+            <circle cx="110" cy="110" r="104" fill="none" stroke="url(#goldGrad)" stroke-width="1" opacity="0.55"/>
+            <circle cx="110" cy="110" r="97" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-dasharray="1 9.15" stroke-linecap="round"/>
+            <g id="hero-ring-stars"></g>
+          </svg>
+          <div class="hero-sphere" id="hero-sphere">
+            <svg class="quran-art" viewBox="0 0 200 200" aria-label="Қуръон">
+              <defs>
+                <radialGradient id="qa-bg" cx="50%" cy="38%" r="70%"><stop offset="0%" stop-color="#1d4f47"/><stop offset="60%" stop-color="#0b2724"/><stop offset="100%" stop-color="#051311"/></radialGradient>
+                <radialGradient id="qa-light" cx="50%" cy="40%" r="45%"><stop offset="0%" stop-color="#fff2c8" stop-opacity="0.55"/><stop offset="100%" stop-color="#fff2c8" stop-opacity="0"/></radialGradient>
+                <linearGradient id="qa-pageL" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#d9c69b"/><stop offset="85%" stop-color="#f6ecd2"/><stop offset="100%" stop-color="#c9b383"/></linearGradient>
+                <linearGradient id="qa-pageR" x1="1" y1="0" x2="0" y2="0"><stop offset="0%" stop-color="#d9c69b"/><stop offset="85%" stop-color="#f6ecd2"/><stop offset="100%" stop-color="#c9b383"/></linearGradient>
+                <linearGradient id="qa-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7a4b25"/><stop offset="100%" stop-color="#3b220f"/></linearGradient>
+                <radialGradient id="qa-vig" cx="50%" cy="45%" r="60%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="0.55"/></radialGradient>
+              </defs>
+              <rect width="200" height="200" fill="url(#qa-bg)"/>
+              <g fill="none" stroke="#e8c98a" stroke-opacity="0.12" stroke-width="0.8">
+                <rect x="70" y="20" width="60" height="60" transform="rotate(45 100 50)"/><rect x="70" y="20" width="60" height="60"/>
+              </g>
+              <circle cx="100" cy="78" r="70" fill="url(#qa-light)"/>
+              <g stroke="#f3dc9e" stroke-opacity="0.18" stroke-width="1">
+                <path d="M100 30V8M78 36L66 18M122 36L134 18M60 52L42 42M140 52L158 42"/>
+              </g>
+              <!-- rehal (stand) -->
+              <path d="M52 168L148 118" stroke="url(#qa-wood)" stroke-width="9" stroke-linecap="round"/>
+              <path d="M148 168L52 118" stroke="url(#qa-wood)" stroke-width="9" stroke-linecap="round"/>
+              <path d="M52 168L148 118M148 168L52 118" stroke="#d9b26a" stroke-opacity="0.45" stroke-width="1" fill="none"/>
+              <circle cx="100" cy="143" r="4" fill="#d9b26a"/>
+              <!-- cover -->
+              <path d="M28 118 Q64 104 100 116 Q136 104 172 118 L170 126 Q136 113 100 125 Q64 113 30 126 Z" fill="#0f5c47" stroke="#d9b26a" stroke-width="1.2"/>
+              <!-- pages -->
+              <path d="M100 116 Q66 100 32 112 L40 62 Q70 52 100 66 Z" fill="url(#qa-pageL)"/>
+              <path d="M100 116 Q134 100 168 112 L160 62 Q130 52 100 66 Z" fill="url(#qa-pageR)"/>
+              <path d="M100 66 L100 116" stroke="#9c7a40" stroke-width="1.4" opacity="0.7"/>
+              <!-- page frames -->
+              <path d="M95 70 Q72 60 46 67 L40 104 Q68 96 95 108 Z" fill="none" stroke="#b8893a" stroke-width="1"/>
+              <path d="M105 70 Q128 60 154 67 L160 104 Q132 96 105 108 Z" fill="none" stroke="#b8893a" stroke-width="1"/>
+              <path d="M58 66 Q70 62 82 66" stroke="#0f5c47" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+              <path d="M118 66 Q130 62 142 66" stroke="#0f5c47" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+              <!-- script lines -->
+              <g stroke="#5b4320" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="0.75">
+                <path d="M50 76 q4 -2 8 0 t8 0 t8 0 t8 0 t8 0"/><path d="M48 84 q4 -2 8 0 t8 0 t8 0 t8 0 t8 0"/><path d="M47 92 q4 -2 8 0 t8 0 t8 0 t8 0 t8 0"/><path d="M46 100 q4 -2 8 0 t8 0 t8 0 t8 0"/>
+                <path d="M110 76 q4 -2 8 0 t8 0 t8 0 t8 0 t8 0"/><path d="M110 84 q4 -2 8 0 t8 0 t8 0 t8 0 t8 0"/><path d="M110 92 q4 -2 8 0 t8 0 t8 0 t8 0 t8 0"/><path d="M114 100 q4 -2 8 0 t8 0 t8 0 t8 0"/>
+              </g>
+              <circle cx="100" cy="128" r="3" fill="#f3dc9e"/>
+              <rect width="200" height="200" fill="url(#qa-vig)"/>
+            </svg>
+            <img id="hero-avatar" src="" alt="" hidden />
+          </div>
+        </div>
+        <div class="surah-ar" id="now-ar">سورة الفاتحة</div>
+        <div class="surah-tg" id="now-tg">1. Фотиҳа</div>
+        <div class="reciter-sub" id="now-reciter">Мишарӣ ал-Афосӣ</div>
+        <div class="status-chip" id="status-line">Тиловати ором</div>
+
+        <div class="progress-wrap wave-wrap">
+          <canvas class="wave-canvas" id="wave-canvas"></canvas>
+          <input type="range" id="seek-bar" class="wave-input" min="0" max="100" value="0" step="0.1" />
+          <div class="time-row">
+            <span id="cur-time">00:00</span>
+            <span id="dur-time">00:00</span>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <button class="ctrl-btn" id="btn-repeat" title="Такрор"><svg><use href="#i-repeat"/></svg></button>
+          <button class="ctrl-btn big" id="btn-prev" title="Қаблӣ"><svg><use href="#i-prev"/></svg></button>
+          <button class="play-main" id="btn-play" title="Пахш / Таваққуф"><svg><use href="#i-play"/></svg></button>
+          <button class="ctrl-btn big" id="btn-next" title="Баъдӣ"><svg><use href="#i-next"/></svg></button>
+          <button class="ctrl-btn" id="btn-dl-cur" title="Зеркашии офлайн"><svg><use href="#i-download"/></svg></button>
+        </div>
+
+        <div class="sleep-row">
+          <span class="sleep-label"><svg><use href="#i-timer"/></svg><span id="sleep-text">Таймери хоб</span></span>
+          <div class="seg">
+            <button class="seg-btn active" data-sleep="0">Хомӯш</button>
+            <button class="seg-btn" data-sleep="15">15</button>
+            <button class="seg-btn" data-sleep="30">30</button>
+            <button class="seg-btn" data-sleep="60">60</button>
+            <button class="seg-btn" id="sleep-custom-btn" title="Вақти худам"><svg><use href="#i-edit"/></svg></button>
+          </div>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-item"><svg><use href="#i-clock"/></svg>Имрӯз <strong id="stat-mins">0 дақ</strong></div>
+          <div class="stat-item"><svg><use href="#i-quran"/></svg>Сураҳо <strong id="stat-surahs">0</strong></div>
+          <div class="stat-item"><svg><use href="#i-fire"/></svg><strong id="stat-streak">1 рӯз</strong></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2><span class="orn">✦</span> Қориҳои машҳур</h2>
+        <button class="pill" id="btn-add-reciter-inline"><svg><use href="#i-plus"/></svg>Қорӣ / MP3</button>
+      </div>
+      <div class="reciters-scroll" id="reciters-strip"></div>
+    </section>
+
+    <!-- TAB 2: 114 SURAHS -->
+    <section id="tab-surahs" class="tab-panel">
+      <div class="search-box">
+        <svg class="search-ico"><use href="#i-search"/></svg>
+        <input type="text" id="surah-search" class="input-glass" placeholder="Ҷустуҷӯи сура: Ёсин, Раҳмон, 36…" />
+      </div>
+      <div class="chip-row">
+        <button class="pill active" data-filter="all">Ҳама (114)</button>
+        <button class="pill" data-filter="juz">30 Пора</button>
+        <button class="pill" data-filter="offline">Боргиришуда</button>
+        <button class="pill" data-filter="custom">MP3-ҳои ман</button>
+      </div>
+      <div class="surah-list" id="surah-list"></div>
+    </section>
+
+    <!-- TAB: AUDIO TAFSIR -->
+    <section id="tab-tafsir" class="tab-panel">
+      <div class="ta-player" id="ta-player">
+        <button class="icon-btn sm ta-bg-btn" id="tf-bg-btn" title="Фони тафсир"><svg><use href="#i-image"/></svg></button>
+        <div class="ta-head">
+          <button class="icon-btn sm" id="tf-prev" title="Пораи қаблӣ"><svg><use href="#i-back"/></svg></button>
+          <div class="ta-head-mid"><div id="tf-title">Тафсири аудиоӣ</div><div id="tf-sub">Пораро интихоб кунед</div></div>
+          <button class="icon-btn sm" id="tf-next" title="Пораи баъдӣ"><svg><use href="#i-chev"/></svg></button>
+        </div>
+        <div class="ta-disc" id="ta-disc">
+          <svg class="ta-ring" viewBox="0 0 220 220" aria-hidden="true">
+            <circle cx="110" cy="110" r="104" fill="none" stroke="url(#goldGrad)" stroke-width="1" opacity="0.6"/>
+            <circle cx="110" cy="110" r="96" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-dasharray="1 9.05" stroke-linecap="round"/>
+            <polygon points="110,30 132,57 165,55 163,88 190,110 163,132 165,165 132,163 110,190 88,163 55,165 57,132 30,110 57,88 55,55 88,57" fill="none" stroke="url(#goldGrad)" stroke-width="1.4" opacity="0.8"/>
+          </svg>
+          <div class="ta-juz"><small>Пораи</small><b id="ta-juz-no">1</b></div>
+        </div>
+        <div class="ta-sar" id="ta-sar">سورة الفاتحة</div>
+        <div class="ta-stg" id="ta-stg">1. Фотиҳа</div>
+        <div class="ta-pos" id="ta-pos">Ояти 1</div>
+        <div class="ta-track wave-wrap">
+          <canvas class="wave-canvas" id="ta-wave"></canvas>
+          <input type="range" id="ta-seek" class="wave-input" min="0" max="100" value="0" step="1" />
+          <div class="time-row"><span id="ta-idx">1</span><span id="ta-total">148</span></div>
+        </div>
+        <div class="controls-row">
+          <button class="ctrl-btn" id="ta-back10" title="Қаблӣ"><svg><use href="#i-prev"/></svg></button>
+          <button class="play-main" id="ta-play"><svg class="play-ico"><use href="#i-play"/></svg></button>
+          <button class="ctrl-btn" id="ta-fwd" title="Баъдӣ"><svg><use href="#i-next"/></svg></button>
+        </div>
+        <div class="ta-speed">
+          <span>Суръат</span>
+          <div class="seg" id="ta-rate">
+            <button class="seg-btn" data-tarate="0.8">0.8×</button>
+            <button class="seg-btn" data-tarate="1">1×</button>
+            <button class="seg-btn" data-tarate="1.25">1.25×</button>
+            <button class="seg-btn" data-tarate="1.5">1.5×</button>
+          </div>
+        </div>
+        <button class="ta-dl" id="ta-dl"><span class="ta-dl-ico"><svg><use href="#i-download"/></svg></span><span class="ta-dl-txt"><b id="ta-dl-title">Зеркашии ин пора</b><small id="ta-dl-sub">Барои гӯш кардан бе интернет</small></span><i class="ta-dl-bar"><i id="ta-dl-fill"></i></i></button>
+        <div class="ta-own" id="ta-own"></div>
+        <div class="ta-sec-title" id="ta-sec-title">Сураҳои ин пора</div>
+        <div class="ta-chips" id="ta-chips"></div>
+        <span id="tf-juz-label" hidden></span><i id="tf-prog" hidden></i>
+        <input type="file" id="ta-own-input" accept="audio/*" multiple hidden />
+      </div>
+
+      <div class="set-group-title"><svg><use href="#i-headphones"/></svg>Интихоби тафсир</div>
+      <div class="src-list" id="ta-sources"></div>
+      <div class="glass tf-settings" id="ta-ar-row">
+        <div class="tf-row" style="border-bottom:none">
+          <span>Аввал ояти арабӣ, баъд тарҷума</span>
+          <button class="switch" id="ta-ar-toggle"><i></i></button>
+        </div>
+      </div>
+
+      <div class="set-group-title"><svg><use href="#i-quran"/></svg>30 пора</div>
+      <p class="juz-hint">Пахш кунед — гӯш кардан. Ангуштро нигоҳ доред — зеркашӣ.</p>
+      <div id="tf-continue" hidden></div>
+      <div class="juz-grid" id="juz-grid"></div>
+    </section>
+
+    <!-- TAB 3: NATURE -->
+    <section id="tab-nature" class="tab-panel">
+      <div class="nature-hero glass">
+        <div class="nh-title">Садоҳои табиат</div>
+        <div class="nh-sub">Садоҳоро бо тиловат омехта кунед — ором ва нарм</div>
+        <div class="nature-row" style="margin-top:12px;">
+          <div class="nature-title"><span class="n-ico"><svg><use href="#i-sliders"/></svg></span>Баландии умумӣ</div>
+          <span class="n-val" id="master-nat-val">80%</span>
+        </div>
+        <input type="range" id="master-nature" min="0" max="1" step="0.01" value="0.8" />
+      </div>
+
+      <div id="nature-controls" class="nature-grid"></div>
+
+      <div class="glass nature-card">
+        <div class="nature-row">
+          <div class="nature-title"><span class="n-ico"><svg><use href="#i-music"/></svg></span>Садои худам (MP3)</div>
+          <label class="pill">
+            Интихоб
+            <input type="file" id="custom-nature-file" accept="audio/*" hidden />
+          </label>
+        </div>
+        <input type="range" id="custom-nature-vol" min="0" max="1" step="0.01" value="0.6" />
+      </div>
+    </section>
+
+    <!-- TAB 4: BOOKS -->
+    <section id="tab-books" class="tab-panel">
+      <div class="library-head">
+        <div class="lh-orn"><svg viewBox="0 0 200 16"><path d="M0 8h78M122 8h78" stroke="url(#goldGrad)" stroke-width="1"/><path d="M100 1l7 7-7 7-7-7z" fill="none" stroke="url(#goldGrad)" stroke-width="1.3"/><circle cx="86" cy="8" r="2" fill="url(#goldGrad)"/><circle cx="114" cy="8" r="2" fill="url(#goldGrad)"/></svg></div>
+        <h2>Китобхона</h2>
+        <p>Қиссаҳои Паёмбарон • <span id="books-count">7</span> китоб</p>
+      </div>
+      <div id="continue-wrap"></div>
+      <div class="books-grid" id="books-grid"></div>
+    </section>
+
+    <!-- TAB 5: SETTINGS -->
+    <section id="tab-theme" class="tab-panel">
+      <div class="library-head">
+        <div class="lh-orn"><svg viewBox="0 0 200 16"><path d="M0 8h78M122 8h78" stroke="url(#goldGrad)" stroke-width="1"/><path d="M100 1l7 7-7 7-7-7z" fill="none" stroke="url(#goldGrad)" stroke-width="1.3"/><circle cx="86" cy="8" r="2" fill="url(#goldGrad)"/><circle cx="114" cy="8" r="2" fill="url(#goldGrad)"/></svg></div>
+        <h2>Танзимот</h2>
+        <p>Фон, намуд, аниматсия ва манбаъҳо</p>
+      </div>
+
+      <div class="set-group-title"><svg><use href="#i-video"/></svg>Фони барнома</div>
+      <div class="scene-grid" id="scene-grid"></div>
+      <div class="glass set-card">
+        <div class="chip-row" style="margin-bottom:10px;">
+          <label class="pill"><svg><use href="#i-video"/></svg>Видеои худам
+            <input type="file" id="bg-video-upload" accept="video/*" hidden />
+          </label>
+          <label class="pill"><svg><use href="#i-image"/></svg>Расми худам
+            <input type="file" id="bg-img-upload" accept="image/*" hidden />
+          </label>
+          <button class="pill" id="bg-reset"><svg><use href="#i-reset"/></svg>Барқарор</button>
+        </div>
+        <div class="search-box plain">
+          <input type="url" id="bg-video-url" class="input-glass" placeholder="Линки видеои MP4 / WebM…" />
+          <button class="pill active" id="bg-video-url-apply">Гузоштан</button>
+        </div>
+        <div class="set-row"><span>Торикии фон</span><b class="n-val" id="dim-val">100%</b></div>
+        <input type="range" id="ctrl-dim" min="0" max="100" step="1" value="100" />
+      </div>
+
+      <div class="set-group-title" id="tf-bg-group"><svg><use href="#i-quran"/></svg>Фони плеери тафсир</div>
+      <div class="scene-grid" id="tf-bg-grid"></div>
+      <div class="glass set-card">
+        <div class="chip-row" style="margin:8px 0 10px;">
+          <label class="pill"><svg><use href="#i-image"/></svg>Расми худам
+            <input type="file" id="tf-bg-img" accept="image/*" hidden />
+          </label>
+          <label class="pill"><svg><use href="#i-video"/></svg>Видеои худам
+            <input type="file" id="tf-bg-vid" accept="video/*" hidden />
+          </label>
+        </div>
+        <div class="set-row"><span>Торикии фони тафсир</span><b class="n-val" id="tf-dim-val">70%</b></div>
+        <input type="range" id="tf-dim" min="0" max="100" step="1" value="70" />
+      </div>
+
+      <div class="set-group-title"><svg><use href="#i-sparkle"/></svg>Намуд</div>
+      <div class="glass set-card">
+        <div class="set-row"><span>Ранги торик</span><button class="switch on" id="set-dark"><i></i></button></div>
+        <div class="set-row"><span>Шакли тугмаҳо</span>
+          <div class="seg"><button class="seg-btn" data-shape="square">▢ Чоркунҷа</button><button class="seg-btn" data-shape="round">◯ Гирд</button></div>
+        </div>
+        <div class="set-row col"><span>Ранги асосӣ</span><div class="accent-row" id="accent-picks"></div></div>
+      </div>
+
+      <div class="set-group-title"><svg><use href="#i-wave"/></svg>Аниматсия ва ларзиш</div>
+      <div class="glass set-card">
+        <div class="set-row"><span>Ларзиши нарм ҳангоми пахш</span><button class="switch on" id="set-vibe"><i></i></button></div>
+        <div class="set-row"><span>Аниматсияҳои зинда</span><button class="switch on" id="set-anim"><i></i></button></div>
+        <div class="set-row"><span>Қатраҳои борон дар экран</span></div>
+        <input type="range" id="ctrl-rain" min="0" max="100" value="25" />
+      </div>
+
+      <div class="set-group-title"><svg><use href="#i-rain"/></svg>Садоҳои табиат</div>
+      <div class="glass set-card">
+        <div class="set-note">Садоҳои ҳақиқии табиат (борон, раъд, шамол, дарё, парандаҳо) бори аввал аз интернет зеркашӣ шуда, дар телефон нигоҳ дошта мешаванд.</div>
+        <button class="pill wide" id="nat-dl-all"><svg><use href="#i-download"/></svg><span>Ҳамаи садоҳоро зеркашӣ кардан</span></button>
+      </div>
+
+      <div class="set-group-title"><svg><use href="#i-check"/></svg>Манбаъҳо ва иҷозатномаҳо</div>
+      <div class="glass set-card" id="licenses"></div>
+      <div class="set-foot">Қуръон ва Табиат • версияи 5.2</div>
+    </section>
+  </main>
+
+  <div class="top-scrim"></div>
+  <div class="bottom-scrim"></div>
+  <!-- Mini Player -->
+  <div class="glass-strong mini-player" id="mini-player">
+    <img class="mini-av" id="mini-av" src="" alt="" />
+    <div class="mini-info" id="mini-open">
+      <div class="mini-title" id="mini-title">Фотиҳа</div>
+      <div class="mini-sub" id="mini-sub">Мишарӣ ал-Афосӣ</div>
+    </div>
+    <button class="mini-play" id="mini-play"><svg><use href="#i-play"/></svg></button>
+  </div>
+
+  <!-- Tafsir mini bar -->
+  <div class="glass-strong mini-player ta-mini" id="ta-mini">
+    <div class="ta-mini-ico"><svg><use href="#i-quran"/></svg></div>
+    <div class="mini-info" id="ta-mini-open">
+      <div class="mini-title" id="ta-mini-title">Тафсир</div>
+      <div class="mini-sub" id="ta-mini-sub"></div>
+    </div>
+    <button class="mini-play" id="ta-mini-play"><svg><use href="#i-pause"/></svg></button>
+    <button class="mini-x" id="ta-mini-stop" title="Хомӯш"><svg><use href="#i-close"/></svg></button>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="glass-strong bottom-nav" id="bottom-nav">
+    <span class="nav-ind" id="nav-ind"></span>
+    <button class="nav-btn active" data-tab="player"><span class="ico"><svg><use href="#i-headphones"/></svg></span>Плеер</button>
+    <button class="nav-btn" data-tab="surahs"><span class="ico"><svg><use href="#i-list"/></svg></span>Сураҳо</button>
+    <button class="nav-btn" data-tab="tafsir"><span class="ico"><svg><use href="#i-quran"/></svg></span>Тафсир</button>
+    <button class="nav-btn" data-tab="nature"><span class="ico"><svg><use href="#i-rain"/></svg></span>Табиат</button>
+    <button class="nav-btn" data-tab="books"><span class="ico"><svg><use href="#i-books"/></svg></span>Китоб</button>
+    <button class="nav-btn" data-tab="theme"><span class="ico"><svg><use href="#i-gear"/></svg></span>Танзимот</button>
+  </nav>
+</div>
+
+<!-- ===== BOOK READER ===== -->
+<div class="reader mode-night" id="reader">
+  <div class="reader-top">
+    <button class="r-icon" id="reader-close" title="Бозгашт"><svg><use href="#i-back"/></svg></button>
+    <div class="rt-title">
+      <div id="reader-title">Қисса</div>
+      <div id="reader-sub">Боби 1 аз 4</div>
+    </div>
+    <button class="r-icon" id="reader-toc-btn" title="Мундариҷа"><svg><use href="#i-toc"/></svg></button>
+    <button class="r-icon" id="reader-settings-btn" title="Танзимот"><svg><use href="#i-type"/></svg></button>
+  </div>
+  <div class="reader-progress"><i id="reader-prog"></i></div>
+
+  <div class="reader-scroll" id="reader-scroll">
+    <article class="reader-page" id="reader-body"></article>
+  </div>
+
+  <div class="reader-bottom">
+    <button class="r-nav" id="ch-prev"><svg><use href="#i-back"/></svg></button>
+    <div class="r-dots" id="ch-dots"></div>
+    <button class="listen-btn" id="tts-play-btn"><svg><use href="#i-speaker"/></svg><span>Гӯш кардан</span></button>
+    <button class="r-nav" id="ch-next"><svg><use href="#i-chev"/></svg></button>
+  </div>
+
+  <!-- Settings sheet -->
+  <div class="sheet-bg" id="sheet-bg"></div>
+  <div class="sheet" id="reader-settings">
+    <div class="sheet-grip"></div>
+    <div class="sheet-title">Намуди хондан</div>
+    <div class="set-row">
+      <span>Андозаи ҳарф</span>
+      <div class="font-ctrl">
+        <button id="font-dec">A−</button>
+        <b id="font-val">18</b>
+        <button id="font-inc">A+</button>
+      </div>
+    </div>
+    <div class="set-row col">
+      <span>Ранги саҳифа</span>
+      <div class="mode-row">
+        <button class="mode-sw sw-night" data-rmode="night"><i></i>Шаб</button>
+        <button class="mode-sw sw-paper" data-rmode="paper"><i></i>Коғаз</button>
+        <button class="mode-sw sw-light" data-rmode="light"><i></i>Равшан</button>
+      </div>
+    </div>
+    <div class="set-row">
+      <span>Овози хониш</span>
+      <select id="tts-lang" class="r-select">
+        <option value="ru-RU">Овози нарм (русӣ)</option>
+        <option value="tg-TJ">Тоҷикӣ (агар бошад)</option>
+        <option value="fa-IR">Форсӣ</option>
+      </select>
+    </div>
+    <div class="set-row">
+      <span>Суръати хониш</span>
+      <div class="seg small">
+        <button class="seg-btn" data-rate="0.75">Оҳиста</button>
+        <button class="seg-btn active" data-rate="0.9">Миёна</button>
+        <button class="seg-btn" data-rate="1.05">Тез</button>
+      </div>
+    </div>
+    <div class="set-row">
+      <span>MP3-и китоб</span>
+      <div style="display:flex; gap:8px;">
+        <label class="r-chip">Интихоб<input type="file" id="book-mp3-upload" accept="audio/*" hidden /></label>
+        <button class="r-chip" id="tts-stop-btn"><svg><use href="#i-stop"/></svg>Ист</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC sheet -->
+  <div class="sheet" id="reader-toc">
+    <div class="sheet-grip"></div>
+    <div class="sheet-title">Мундариҷа</div>
+    <div class="toc-list" id="toc-list"></div>
+  </div>
+</div>
+
+<!-- ===== JUZ ACTIONS ===== -->
+<div class="modal-bg sheet-modal" id="juz-sheet">
+  <div class="glass-strong modal-card juz-sheet-card">
+    <div class="sheet-grip"></div>
+    <div class="modal-head">
+      <h3 id="js-title">Пораи 1</h3>
+      <button class="icon-btn sm" id="js-close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="js-sub" id="js-sub"></div>
+    <button class="js-act" id="js-play"><span class="js-ico"><svg><use href="#i-play"/></svg></span><span class="js-txt"><b>Гӯш кардан</b><small id="js-play-sub">Аз ояти аввал</small></span></button>
+    <button class="js-act" id="js-dl"><span class="js-ico dl"><svg><use href="#i-download"/></svg></span><span class="js-txt"><b id="js-dl-title">Зеркашӣ барои офлайн</b><small id="js-dl-sub">Бе интернет гӯш кунед</small></span><i class="js-bar"><i id="js-dl-fill"></i></i></button>
+  </div>
+</div>
+<audio id="tafsir-audio" preload="auto"></audio>
+
+<!-- ===== SLEEP TIMER MODAL ===== -->
+<div class="modal-bg" id="timer-modal">
+  <div class="glass-strong modal-card">
+    <div class="modal-head">
+      <h3>Таймери хоб</h3>
+      <button class="icon-btn sm" id="close-timer-modal"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="timer-dial">
+      <button class="t-step" data-tstep="-5">−5</button>
+      <button class="t-step" data-tstep="-1">−1</button>
+      <div class="t-val"><b id="t-min">20</b><small>дақиқа</small></div>
+      <button class="t-step" data-tstep="1">+1</button>
+      <button class="t-step" data-tstep="5">+5</button>
+    </div>
+    <input type="range" id="t-range" min="1" max="180" value="20" />
+    <div class="chip-row center">
+      <button class="pill" data-tquick="10">10</button>
+      <button class="pill" data-tquick="20">20</button>
+      <button class="pill" data-tquick="45">45</button>
+      <button class="pill" data-tquick="90">90</button>
+      <button class="pill" data-tquick="120">120</button>
+    </div>
+    <button class="btn-primary" id="t-apply">Гузоштан</button>
+  </div>
+</div>
+
+<input type="file" id="reciter-photo-input" accept="image/*" hidden />
+
+<!-- ===== ADD MODAL ===== -->
+<div class="modal-bg" id="add-modal">
+  <div class="glass-strong modal-card">
+    <div class="modal-head">
+      <h3>Иловаи Қорӣ ва MP3</h3>
+      <button class="icon-btn" id="close-add-modal"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="form-group">
+      <label>Номи Қорӣ</label>
+      <input type="text" id="new-reciter-name" class="input-glass" placeholder="Масалан: Қорӣ Абдуллоҳ" />
+    </div>
+    <div class="form-group">
+      <label>Номи Сура ё MP3</label>
+      <input type="text" id="new-track-title" class="input-glass" placeholder="Масалан: Сураи Ёсин" />
+    </div>
+    <div class="form-group">
+      <label>Файли MP3 аз телефон</label>
+      <label class="file-pick"><svg><use href="#i-music"/></svg><span id="new-track-file-name">Интихоби файл…</span>
+        <input type="file" id="new-track-file" accept="audio/*" hidden />
+      </label>
+    </div>
+    <div class="form-group">
+      <label>Ё линки мустақими MP3</label>
+      <input type="url" id="new-track-url" class="input-glass" placeholder="https://…/036.mp3" />
+    </div>
+    <button class="btn-primary" id="save-custom-track">Илова кардан</button>
+  </div>
+</div>
+
+<audio id="quran-audio" preload="none"></audio>
+<audio id="custom-nature-audio" loop></audio>
+<audio id="book-custom-audio"></audio>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
